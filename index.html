@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CRITICAL SYSTEM FAILURE</title>
+<style>
+  body { background-color: black; color: #ff0000; font-family: 'Courier New', monospace; text-align: center; padding-top: 20px; overflow: hidden; }
+  .warning { font-size: 2em; font-weight: bold; animation: blink 0.5s infinite; }
+  .console { text-align: left; font-size: 0.9em; color: #00ff00; padding: 20px; height: 300px; overflow: hidden; }
+  @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+  .progress-bar { width: 80%; background: #333; margin: 20px auto; border: 1px solid #ff0000; }
+  .progress-fill { width: 0%; height: 20px; background: #ff0000; transition: width 0.1s; }
+</style>
+</head>
+<body onclick="startHacks()">
+  <div class="warning">⚠️ ALERTA DE INTRUSIÓN DETECTADA ⚠️</div>
+  <p>IP ORIGEN: [RASTREO_OCULTO]</p>
+  
+  <div class="console" id="console">
+    > Iniciando extracción de base de datos...<br>
+    > Accediendo a Galería de Fotos... [OK]<br>
+    > Descargando Mensajes Privados... [24%]<br>
+  </div>
+
+  <div class="progress-bar"><div id="fill" class="progress-fill"></div></div>
+  <p id="status">EXTRAYENDO ARCHIVOS DEL SISTEMA...</p>
+
+  <script>
+    function startHacks() {
+      let fill = document.getElementById('fill');
+      let console = document.getElementById('console');
+      let width = 0;
+      
+      // Intentar vibrar el teléfono (solo funciona en Android tras un clic)
+      if (navigator.vibrate) { navigator.vibrate([500, 200, 500, 200, 500]); }
+
+      setInterval(() => {
+        if (width < 100) {
+          width++;
+          fill.style.width = width + '%';
+          if (width % 5 == 0) {
+            console.innerHTML += "> Bypass firewall segment: " + Math.random().toString(16).slice(2, 8) + "<br>";
+            window.scrollTo(0,document.body.scrollHeight);
+          }
+        } else {
+          document.getElementById('status').innerHTML = "EXTRACCIÓN COMPLETA. BORRANDO RASTROS...";
+          document.body.style.backgroundColor = "darkred";
+        }
+      }, 100);
+    }
+    // Iniciar automáticamente al tocar la pantalla
+    document.body.addEventListener('touchstart', startHacks);
+  </script>
+</body>
+</html>
